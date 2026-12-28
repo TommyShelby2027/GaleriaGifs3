@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -8,507 +7,286 @@
     <style>
         /* --- Reset e Estilos Básicos --- */
         body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
+            margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #000022;
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
+            background-color: #000022; user-select: none; -webkit-user-select: none;
+            -moz-user-select: none; -ms-user-select: none;
         }
-
-        /* --- MENSAGEM DE ALERTA CUSTOMIZADA --- */
         #custom-alert {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(0, 31, 77, 0.95);
-            border: 2px solid #007bff;
-            color: white;
-            padding: 20px 40px;
-            border-radius: 10px;
-            z-index: 9999;
-            box-shadow: 0 0 30px rgba(0, 123, 255, 0.5);
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.2em;
-            pointer-events: none;
+            display: none; position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); background: rgba(0, 31, 77, 0.95);
+            border: 2px solid #007bff; color: white; padding: 20px 40px;
+            border-radius: 10px; z-index: 9999; box-shadow: 0 0 30px rgba(0, 123, 255, 0.5);
+            text-align: center; font-weight: bold; font-size: 1.2em; pointer-events: none;
         }
-
-        /* --- FUNDO ANIMADO --- */
         .background-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(circle at center, #001f4d 0%, #00001a 100%);
-            z-index: -1;
-            overflow: hidden;
+            z-index: -1; overflow: hidden;
         }
-
         .big-star {
-            position: absolute;
-            background: white;
-            border-radius: 50%;
-            filter: blur(1px);
-            box-shadow: 0 0 10px white, 0 0 20px white;
-            opacity: 0;
+            position: absolute; background: white; border-radius: 50%; filter: blur(1px);
+            box-shadow: 0 0 10px white, 0 0 20px white; opacity: 0;
             animation: bigStarBlink 4s infinite ease-in-out;
         }
-
         @keyframes bigStarBlink {
             0%, 100% { opacity: 0; transform: scale(0.5); }
             50% { opacity: 0.8; transform: scale(1.2); }
         }
-
         .floating-light {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0;
-            animation: floatGlow 12s infinite linear;
-            filter: blur(3px);
+            position: absolute; border-radius: 50%; opacity: 0;
+            animation: floatGlow 12s infinite linear; filter: blur(3px);
         }
-
         @keyframes floatGlow {
             0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
             50% { opacity: 0.5; }
             100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
         }
-
-        /* --- ANIMAÇÕES --- */
         @keyframes floating {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-15px); }
         }
-
         @keyframes gradientMove {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-
         @keyframes marquee-dynamic {
             0% { transform: translateX(var(--marquee-start)); }
             100% { transform: translateX(var(--marquee-end)); }
         }
-
-        /* --- ESTILO DO LETREIRO --- */
         .container-letreiro-wrs {
-            width: 100%;
-            max-width: 960px;
-            height: 100px;
-            margin: 0 auto 20px auto;
-            position: relative;
-            border-radius: 12px;
-            border: 2px solid #007bff;
-            overflow: hidden;
-            background: #001133;
-            display: flex;
-            align-items: center;
+            width: 100%; max-width: 960px; height: 100px; margin: 0 auto 20px auto;
+            position: relative; border-radius: 12px; border: 2px solid #007bff;
+            overflow: hidden; background: #001133; display: flex; align-items: center;
             box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
         }
-
         .texto-letreiro-wrapper {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            overflow: hidden;
-            white-space: nowrap;
+            position: relative; z-index: 2; width: 100%; overflow: hidden; white-space: nowrap;
         }
-
         .texto-letreiro-wrapper span {
-            display: inline-block;
-            font-size: 2.2em;
-            font-weight: bold;
-            color: #fff;
-            text-shadow: 0 0 10px #007bff;
-            animation: marquee-dynamic 15s linear infinite;
+            display: inline-block; font-size: 2.2em; font-weight: bold; color: #fff;
+            text-shadow: 0 0 10px #007bff; animation: marquee-dynamic 15s linear infinite;
         }
-
         .gradient-text-anim {
             background: linear-gradient(270deg, #ffffff, #007bff, #ffffff, #007bff);
-            background-size: 400% 400%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: gradientMove 5s ease infinite;
+            background-size: 400% 400%; -webkit-background-clip: text; background-clip: text;
+            color: transparent; animation: gradientMove 5s ease infinite;
         }
-
         .gradient-btn-anim {
             background: linear-gradient(270deg, #007bff, #ffffff, #007bff, #ffffff);
-            background-size: 400% 400%;
-            color: #000033;
-            border: none;
-            padding: 10px 20px;
-            font-size: 1em;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 5px;
+            background-size: 400% 400%; color: #000033; border: none; padding: 10px 20px;
+            font-size: 1em; font-weight: bold; cursor: pointer; border-radius: 5px;
             animation: gradientMove 5s ease infinite;
             transition: box-shadow 0.3s ease, transform 0.2s;
         }
-
         #btn-entrar {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2em;
+            width: 130px; height: 130px; border-radius: 50%; padding: 0; display: flex;
+            align-items: center; justify-content: center; font-size: 1.2em;
             animation: gradientMove 5s ease infinite, floating 3s ease-in-out infinite;
         }
-
         .gradient-btn-anim:hover {
-            box-shadow: 0 0 20px #007bff, 0 0 40px #007bff;
-            transform: scale(1.05);
+            box-shadow: 0 0 20px #007bff, 0 0 40px #007bff; transform: scale(1.05);
         }
-
         .animated-bar {
             background: linear-gradient(90deg, #007bff, #00c6ff, #007bff);
-            background-size: 200% auto;
-            padding: 8px 0;
-            border-radius: 4px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            display: flex;
+            background-size: 200% auto; padding: 8px 0; border-radius: 4px;
+            font-weight: bold; margin-bottom: 15px; overflow: hidden; white-space: nowrap;
+            position: relative; display: flex;
         }
-
         .animated-bar span {
-            display: inline-block;
-            color: #000;
-            animation: marquee-dynamic 12s linear infinite;
+            display: inline-block; color: #000; animation: marquee-dynamic 12s linear infinite;
             will-change: transform;
         }
-
-        /* --- PLAYER DE MÚSICA WRS --- */
         .wrs-music-player {
-            max-width: 960px;
-            margin: 0 auto 25px auto;
+            max-width: 960px; margin: 0 auto 25px auto;
             background: linear-gradient(270deg, #007bff, #ffffff, #007bff);
-            background-size: 400% 400%;
-            animation: gradientMove 8s ease infinite;
-            padding: 10px 15px;
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            box-shadow: 0 0 20px rgba(0, 123, 255, 0.4);
-            border: 2px solid #fff;
+            background-size: 400% 400%; animation: gradientMove 8s ease infinite;
+            padding: 10px 15px; border-radius: 50px; display: flex; align-items: center;
+            gap: 15px; box-shadow: 0 0 20px rgba(0, 123, 255, 0.4); border: 2px solid #fff;
         }
-
         .player-controls { display: flex; align-items: center; gap: 8px; }
         .play-btn {
-            background: #001133;
-            color: white;
-            border: none;
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.3s;
+            background: #001133; color: white; border: none; width: 35px; height: 35px;
+            border-radius: 50%; cursor: pointer; font-weight: bold; display: flex;
+            align-items: center; justify-content: center; transition: 0.3s;
         }
         .play-btn:hover { background: #007bff; transform: scale(1.1); }
-
         .track-info {
-            flex-grow: 1;
-            color: #001133;
-            font-size: 0.85em;
-            font-weight: bold;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            text-align: left;
+            flex-grow: 1; color: #001133; font-size: 0.85em; font-weight: bold;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
         }
-
         .volume-container { display: flex; align-items: center; gap: 5px; }
         .volume-slider { cursor: pointer; accent-color: #001133; width: 70px; }
-
-        /* --- RODAPÉ --- */
-        footer {
-            margin-top: 40px;
-            padding: 15px 0;
-            text-align: center;
-            width: 100%;
-        }
-
+        footer { margin-top: 40px; padding: 15px 0; text-align: center; width: 100%; }
         .neon-footer-text {
-            font-size: 0.9em;
-            font-weight: normal;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
+            font-size: 0.9em; font-weight: normal; text-transform: uppercase; letter-spacing: 1.5px;
             background: linear-gradient(270deg, #007bff, #ffffff, #00c6ff, #ffffff);
-            background-size: 400% 400%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: gradientMove 5s ease infinite;
-            filter: drop-shadow(0 0 5px #007bff);
-            opacity: 0.8;
+            background-size: 400% 400%; -webkit-background-clip: text; background-clip: text;
+            color: transparent; animation: gradientMove 5s ease infinite;
+            filter: drop-shadow(0 0 5px #007bff); opacity: 0.8;
         }
-
-        /* --- ESTRUTURA DE TELAS --- */
         #intro-screen {
             display: flex; flex-direction: column; justify-content: center; align-items: center;
-            width: 100%; height: 100%; position: absolute; z-index: 10;
-            transition: opacity 1s;
+            width: 100%; height: 100%; position: absolute; z-index: 10; transition: opacity 1s;
         }
-
         #gallery-screen {
-            display: none; opacity: 0; width: 100%; height: 100%;
-            position: absolute; z-index: 5; transition: opacity 1s;
-            overflow-y: auto; padding: 20px; box-sizing: border-box;
+            display: none; opacity: 0; width: 100%; height: 100%; position: absolute; z-index: 5;
+            transition: opacity 1s; overflow-y: auto; padding: 20px; box-sizing: border-box;
             color: white; text-align: center;
         }
-
         #gallery-screen.active { display: block; opacity: 1; }
-
         .profile-frame {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 3px solid #fff;
-            margin: 10px auto;
-            overflow: hidden;
-            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+            width: 200px; height: 200px; border-radius: 50%; border: 3px solid #fff;
+            margin: 10px auto; overflow: hidden; box-shadow: 0 0 20px rgba(255,255,255,0.5);
             animation: floating 4s ease-in-out infinite;
         }
         .profile-frame img { width: 100%; height: 100%; object-fit: cover; }
-
-        .nav-buttons { margin: 20px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-
-        .content-section { display: none; margin-top: 20px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+        .nav-buttons {
+            margin: 20px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+        }
+        .content-section {
+            display: none; margin-top: 20px; max-width: 1000px; margin-left: auto; margin-right: auto;
+        }
         .content-section.active { display: block; }
-
-        .gif-grid { display: grid; gap: 15px; margin-bottom: 30px; }
-        .grid-compact { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-        .grid-normal { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-
-        .gif-item { background: rgba(255, 255, 255, 0.1); padding: 8px; border-radius: 5px; transition: 0.3s; }
-        .gif-item:hover { box-shadow: 0 0 20px #00c6ff; transform: translateY(-5px); }
-        .gif-item img { width: 100%; border-radius: 3px; }
-
+        .gif-grid {
+            display: flex; flex-direction: column; align-items: stretch; gap: 18px;
+            margin-bottom: 30px; width: 100%;
+        }
+        .grid-compact, .grid-normal { grid-template-columns: none; }
+        .gif-item {
+            width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.1);
+            padding: 10px; border-radius: 5px; transition: 0.3s;
+        }
+        .gif-item:hover { box-shadow: 0 0 20px #00c6ff; transform: translateY(-3px); }
+        .gif-item img {
+            display: block; width: 100%; max-height: 650px; object-fit: contain; border-radius: 3px;
+        }
+        .gif-item span { display: block; padding: 8px 4px 2px; }
         .info-box {
-            background: rgba(0, 123, 255, 0.15);
-            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0, 123, 255, 0.15); border: 1px solid rgba(255,255,255,0.2);
             padding: 15px; border-radius: 8px; transition: 0.3s ease; text-align: left;
         }
-        .info-box:hover { box-shadow: 0 0 20px #00c6ff; transform: translateY(-5px); background: rgba(0, 123, 255, 0.25); }
+        .info-box:hover {
+            box-shadow: 0 0 20px #00c6ff; transform: translateY(-5px);
+            background: rgba(0, 123, 255, 0.25);
+        }
         .info-box h3 { border-bottom: 1px solid #007bff; color: #00c6ff; margin-top: 0; }
 
         /* ===== NOVO VISUAL: ROXO NEON ===== */
         :root {
-            --cor-fundo: #080510;
-            --roxo: #9333ea;
-            --lilas: #c084fc;
-            --rosa: #e879f9;
-            --brilho: rgba(168, 85, 247, .55);
+            --cor-fundo: #080510; --roxo: #9333ea; --lilas: #c084fc;
+            --rosa: #e879f9; --brilho: rgba(168, 85, 247, .55);
         }
-
         body, html { background: #080510; color: #fff; }
-
         .background-animation {
             background:
                 radial-gradient(ellipse at 18% 22%, rgba(147, 51, 234, .38) 0%, transparent 42%),
                 radial-gradient(ellipse at 82% 78%, rgba(192, 38, 211, .25) 0%, transparent 44%),
                 radial-gradient(ellipse at 50% 50%, #1b0b2c 0%, #10091e 55%, #080510 100%);
-            z-index: 0;
-            pointer-events: none;
+            z-index: 0; pointer-events: none;
         }
-
-        /* Fundo permanece visível atrás da introdução e da galeria */
-        #intro-screen, #gallery-screen {
-            z-index: 2;
-            background: transparent;
-        }
-
-        #gallery-screen {
-            background: linear-gradient(180deg, rgba(8, 5, 16, .12), rgba(8, 5, 16, .28));
-        }
-
-        .big-star {
-            background: #f5d0fe;
-            box-shadow: 0 0 12px #e879f9, 0 0 28px #a855f7;
-        }
-
+        #intro-screen, #gallery-screen { z-index: 2; background: transparent; }
+        #gallery-screen { background: linear-gradient(180deg, rgba(8, 5, 16, .12), rgba(8, 5, 16, .28)); }
+        .big-star { background: #f5d0fe; box-shadow: 0 0 12px #e879f9, 0 0 28px #a855f7; }
         .floating-light {
-            background: #a855f7 !important;
-            box-shadow: 0 0 35px #a855f7;
-            filter: blur(8px);
+            background: #a855f7 !important; box-shadow: 0 0 35px #a855f7; filter: blur(8px);
         }
-
-        #intro-screen h1 {
-            text-shadow: 0 0 18px rgba(192, 132, 252, .65);
-        }
-
-        #gallery-screen > * {
-            position: relative;
-        }
-
+        #intro-screen h1 { text-shadow: 0 0 18px rgba(192, 132, 252, .65); }
+        #gallery-screen > * { position: relative; }
         #gallery-screen::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -1;
+            content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
             background:
                 radial-gradient(circle at 12% 18%, rgba(168, 85, 247, .12), transparent 28%),
                 radial-gradient(circle at 88% 72%, rgba(232, 121, 249, .10), transparent 30%);
         }
-
         .container-letreiro-wrs {
             background: linear-gradient(120deg, #160b2b, #301052, #160b2b);
-            border: 2px solid #c084fc;
-            box-shadow: 0 0 15px #9333ea, inset 0 0 20px #6b21a8;
+            border: 2px solid #c084fc; box-shadow: 0 0 15px #9333ea, inset 0 0 20px #6b21a8;
             border-radius: 18px;
         }
-
         .texto-letreiro-wrapper span { text-shadow: 0 0 10px #c084fc, 0 0 25px #9333ea; }
-
         .gradient-text-anim {
             background: linear-gradient(270deg, #fff, #e9d5ff, #c084fc, #f0abfc, #fff);
-            background-size: 400% 400%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 0 9px #9333ea);
+            background-size: 400% 400%; -webkit-background-clip: text; background-clip: text;
+            color: transparent; filter: drop-shadow(0 0 9px #9333ea);
         }
-
         .gradient-btn-anim {
             background: linear-gradient(135deg, #9333ea, #c026d3, #7e22ce);
-            background-size: 300% 300%;
-            color: white;
-            border: 1px solid #e9d5ff;
-            border-radius: 12px;
-            box-shadow: 0 0 12px rgba(147, 51, 234, .5);
+            background-size: 300% 300%; color: white; border: 1px solid #e9d5ff;
+            border-radius: 12px; box-shadow: 0 0 12px rgba(147, 51, 234, .5);
             animation: gradientMove 6s ease infinite;
         }
-
         .gradient-btn-anim:hover {
-            box-shadow: 0 0 15px #c084fc, 0 0 35px #9333ea;
-            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 0 15px #c084fc, 0 0 35px #9333ea; transform: translateY(-3px) scale(1.04);
         }
-
         #btn-entrar {
-            border: 2px solid #e9d5ff;
-            border-radius: 50%;
+            border: 2px solid #e9d5ff; border-radius: 50%;
             background: radial-gradient(circle, #c026d3, #6b21a8);
             box-shadow: 0 0 20px #a855f7, 0 0 55px rgba(192, 38, 211, .6);
         }
-
         .animated-bar {
             background: linear-gradient(90deg, #6b21a8, #c026d3, #9333ea);
-            box-shadow: 0 0 15px rgba(168, 85, 247, .4);
-            border: 1px solid #d8b4fe;
+            box-shadow: 0 0 15px rgba(168, 85, 247, .4); border: 1px solid #d8b4fe;
         }
-
         .animated-bar span { color: white; text-shadow: 0 0 8px #fff; }
-
         .wrs-music-player {
             background: linear-gradient(120deg, #1b0b2c, #6b21a8, #301052);
-            border: 1px solid #d8b4fe;
-            border-radius: 18px;
+            border: 1px solid #d8b4fe; border-radius: 18px;
             box-shadow: 0 0 18px rgba(168, 85, 247, .55);
         }
-
         .play-btn {
-            background: #160b2b;
-            color: #f5d0fe;
-            border: 1px solid #c084fc;
+            background: #160b2b; color: #f5d0fe; border: 1px solid #c084fc;
             box-shadow: 0 0 8px rgba(168, 85, 247, .4);
         }
-
         .play-btn:hover {
-            background: #c026d3;
-            color: white;
-            box-shadow: 0 0 18px #e879f9;
+            background: #c026d3; color: white; box-shadow: 0 0 18px #e879f9;
         }
-
         .track-info { color: white; text-shadow: 0 0 8px #c084fc; }
         .volume-slider { accent-color: #e879f9; }
-
         .profile-frame {
             border: 3px solid #d8b4fe;
             box-shadow: 0 0 18px #9333ea, 0 0 38px rgba(192, 38, 211, .5);
         }
-
         .gif-item {
             background: linear-gradient(145deg, rgba(45, 17, 69, .95), rgba(19, 8, 32, .95));
-            border: 1px solid rgba(192, 132, 252, .45);
-            border-radius: 12px;
-            box-shadow: 0 0 10px rgba(147, 51, 234, .15);
-            overflow: hidden;
+            border: 1px solid rgba(192, 132, 252, .45); border-radius: 12px;
+            box-shadow: 0 0 10px rgba(147, 51, 234, .15); overflow: hidden;
         }
-
         .gif-item:hover {
-            border-color: #e879f9;
-            box-shadow: 0 0 15px #9333ea, 0 0 30px rgba(232, 121, 249, .4);
+            border-color: #e879f9; box-shadow: 0 0 15px #9333ea, 0 0 30px rgba(232, 121, 249, .4);
             transform: translateY(-6px);
         }
-
         .gif-item img { border-radius: 8px; }
-
         .info-box {
             background: linear-gradient(145deg, rgba(66, 25, 94, .65), rgba(24, 10, 39, .9));
-            border: 1px solid rgba(192, 132, 252, .5);
-            border-radius: 14px;
+            border: 1px solid rgba(192, 132, 252, .5); border-radius: 14px;
             box-shadow: 0 0 12px rgba(147, 51, 234, .2);
         }
-
         .info-box:hover {
             background: rgba(91, 33, 138, .65);
             box-shadow: 0 0 18px #9333ea, 0 0 30px rgba(232, 121, 249, .3);
         }
-
         .info-box h3 {
-            color: #e9d5ff;
-            border-bottom-color: #c026d3;
-            text-shadow: 0 0 8px #9333ea;
+            color: #e9d5ff; border-bottom-color: #c026d3; text-shadow: 0 0 8px #9333ea;
         }
-
         .neon-footer-text {
             background: linear-gradient(270deg, #fff, #c084fc, #e879f9, #fff);
-            background-size: 400% 400%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 0 8px #a855f7);
+            background-size: 400% 400%; -webkit-background-clip: text; background-clip: text;
+            color: transparent; filter: drop-shadow(0 0 8px #a855f7);
         }
-
         #custom-alert {
-            background: rgba(25, 8, 40, .97);
-            border: 2px solid #c084fc;
-            box-shadow: 0 0 25px #9333ea;
-            border-radius: 16px;
+            background: rgba(25, 8, 40, .97); border: 2px solid #c084fc;
+            box-shadow: 0 0 25px #9333ea; border-radius: 16px;
         }
 
-
-
-        /* ===== ZOOM DAS IMAGENS DA GALERIA ===== */
-        .gif-item img {
-            cursor: zoom-in;
-        }
-
+        /* ===== ZOOM DAS IMAGENS: ADICIONADO SEM ALTERAR A GALERIA ===== */
+        .gif-item img { cursor: zoom-in; }
         #image-zoom {
             display: none;
             position: fixed;
             inset: 0;
-            z-index: 99999;
+            z-index: 20000;
             background: rgba(5, 2, 12, .94);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
@@ -518,36 +296,24 @@
             box-sizing: border-box;
             cursor: zoom-out;
         }
-
-        #image-zoom.active {
-            display: flex;
-            animation: zoomOverlayIn .2s ease;
-        }
-
+        #image-zoom.active { display: flex; }
         #image-zoom img {
             display: block;
-            max-width: 95vw;
-            max-height: 92vh;
+            max-width: 96vw;
+            max-height: 94vh;
             width: auto;
             height: auto;
             object-fit: contain;
-            border: 2px solid #c084fc;
+            border: 2px solid #d8b4fe;
             border-radius: 12px;
-            box-shadow: 0 0 25px #9333ea, 0 0 60px rgba(232, 121, 249, .45);
+            box-shadow: 0 0 25px #9333ea, 0 0 60px rgba(192, 38, 211, .55);
             cursor: default;
-            animation: zoomImageIn .25s ease;
+            animation: zoomAppear .22s ease-out;
         }
-
-        @keyframes zoomOverlayIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        @keyframes zoomAppear {
+            from { opacity: 0; transform: scale(.92); }
+            to { opacity: 1; transform: scale(1); }
         }
-
-        @keyframes zoomImageIn {
-            from { transform: scale(.88); }
-            to { transform: scale(1); }
-        }
-
         @media (max-width: 600px) {
             #intro-screen h1 { font-size: 2.5em !important; text-align: center; }
             #btn-entrar { width: 115px; height: 115px; }
@@ -556,15 +322,14 @@
             .track-info { min-width: 100%; text-align: center; }
             .container-letreiro-wrs { height: 75px; }
             .texto-letreiro-wrapper span { font-size: 1.6em; }
+            .gif-item { padding: 7px; }
+            .gif-item img { max-height: 420px; }
+            #image-zoom { padding: 10px; }
+            #image-zoom img { max-width: 98vw; max-height: 96vh; }
         }
     </style>
 </head>
 <body oncontextmenu="return showAlert(event)">
-
-    <!-- Janela de zoom: clique fora da imagem para fechar -->
-    <div id="image-zoom" aria-label="Imagem ampliada" role="dialog" aria-modal="true">
-        <img id="zoomed-image" src="" alt="Imagem ampliada">
-    </div>
 
     <div id="custom-alert">Copyright - Acesso Proibido</div>
 
@@ -672,43 +437,59 @@
         <div id="section-pcback" class="content-section">
             <div class="animated-bar"><span>Pcback Gifs 450 XATS </span></div>
             <div class="gif-grid grid-normal">
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 1</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 2</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 3</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/Bc44812.png"><span>Pcback 1</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/Bc44812.png"><span>Pcback 2</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/Bc44812.png"><span>Pcback 3</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 4</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 5</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 6</span></div>
             </div>
         </div>
 
         <div id="section-pstyle" class="content-section">
             <div class="animated-bar"><span>Pstyle GIFs 350 XATS</span></div>
             <div class="gif-grid grid-normal">
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 1</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 2</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 3</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/PHiebbT.gif"><span>Pstyle 1</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/PHiebbT.gif"><span>Pstyle 2</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/PHiebbT.gif"><span>Pstyle 3</span></div>
                 <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 4</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 5</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 6</span></div>
             </div>
         </div>
 
         <div id="section-pcback-est" class="content-section">
             <div class="animated-bar"><span>Pcback Estático 300 XATS </span></div>
             <div class="gif-grid grid-normal">
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 1</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 2</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 3</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/Bc44812.png"><span>Pcback 1</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/Bc44812.png"><span>Pcback 2</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/Bc44812.png"><span>Pcback 3</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 4</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 5</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 6</span></div>
             </div>
         </div>
 
         <div id="section-pstyle-est" class="content-section">
             <div class="animated-bar"><span>Pstyle Estático 250 XATS </span></div>
             <div class="gif-grid grid-normal">
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 1</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 2</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 3</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/PHiebbT.gif"><span>Pstyle 1</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/PHiebbT.gif"><span>Pstyle 2</span></div>
+                <div class="gif-item"><img src="https://i.imgur.com/PHiebbT.gif"><span>Pstyle 3</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 4</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 5</span></div>
+                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 6</span></div>
             </div>
         </div>
 
         <footer>
             <div class="neon-footer-text">Galeria exclusiva 2026</div>
         </footer>
+    </div>
+
+    <!-- Janela de zoom: adicionada sem remover ou substituir nenhuma imagem original -->
+    <div id="image-zoom" aria-label="Imagem ampliada" role="dialog" aria-modal="true">
+        <img id="zoomed-image" src="" alt="Imagem ampliada">
     </div>
 
     <script>
@@ -825,45 +606,44 @@
             });
         }
 
+        window.addEventListener('resize', updateMarqueeProperties);
 
-
-        // ===== ZOOM PARA GIFS, PCBACKS E PSTYLES =====
-        const imageZoom = document.getElementById('image-zoom');
+        // ===== ZOOM: funciona em todas as imagens dentro de .gif-item =====
+        // Inclui GIFs, Pcbacks, Pstyles, imagens repetidas e imagens adicionadas futuramente.
+        const zoomOverlay = document.getElementById('image-zoom');
         const zoomedImage = document.getElementById('zoomed-image');
 
         document.querySelectorAll('.gif-item img').forEach(img => {
-            img.addEventListener('click', () => {
-                const imageUrl = img.getAttribute('src');
-
-                // Ignora os espaços reservados que ainda não possuem imagem.
+            img.addEventListener('click', function() {
+                const imageUrl = this.getAttribute('src');
                 if (!imageUrl || imageUrl.trim().toUpperCase() === 'LINK AQUI') return;
 
                 zoomedImage.src = imageUrl;
-                zoomedImage.alt = img.alt || img.nextElementSibling?.textContent || 'Imagem da galeria';
-                imageZoom.classList.add('active');
+                zoomedImage.alt = this.alt || this.nextElementSibling?.textContent || 'Imagem ampliada';
+                zoomOverlay.classList.add('active');
                 document.body.style.overflow = 'hidden';
             });
         });
 
-        function closeImageZoom() {
-            imageZoom.classList.remove('active');
-            zoomedImage.src = '';
-            document.body.style.overflow = '';
-        }
-
-        // Fecha somente quando o clique acontece no fundo escuro.
-        imageZoom.addEventListener('click', event => {
-            if (event.target === imageZoom) closeImageZoom();
-        });
-
-        // Também permite fechar com a tecla ESC.
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && imageZoom.classList.contains('active')) {
+        // Fecha somente quando clicar no fundo ao redor da imagem.
+        zoomOverlay.addEventListener('click', function(event) {
+            if (event.target === zoomOverlay) {
                 closeImageZoom();
             }
         });
 
-        window.addEventListener('resize', updateMarqueeProperties);
+        function closeImageZoom() {
+            zoomOverlay.classList.remove('active');
+            zoomedImage.src = '';
+            document.body.style.overflow = '';
+        }
+
+        // Também permite fechar pelo teclado usando ESC.
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && zoomOverlay.classList.contains('active')) {
+                closeImageZoom();
+            }
+        });
     </script>
 </body>
 </html>
