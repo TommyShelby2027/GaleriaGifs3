@@ -1,808 +1,300 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minha Galeria de GIFs</title>
-    <style>
-        /* --- Reset e Estilos Básicos --- */
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #000022;
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-        }
-
-        /* --- MENSAGEM DE ALERTA CUSTOMIZADA --- */
-        #custom-alert {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(0, 31, 77, 0.95);
-            border: 2px solid #007bff;
-            color: white;
-            padding: 20px 40px;
-            border-radius: 10px;
-            z-index: 9999;
-            box-shadow: 0 0 30px rgba(0, 123, 255, 0.5);
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.2em;
-            pointer-events: none;
-        }
-
-        /* --- FUNDO ANIMADO --- */
-        .background-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, #001f4d 0%, #00001a 100%);
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .big-star {
-            position: absolute;
-            background: white;
-            border-radius: 50%;
-            filter: blur(1px);
-            box-shadow: 0 0 10px white, 0 0 20px white;
-            opacity: 0;
-            animation: bigStarBlink 4s infinite ease-in-out;
-        }
-
-        @keyframes bigStarBlink {
-            0%, 100% { opacity: 0; transform: scale(0.5); }
-            50% { opacity: 0.8; transform: scale(1.2); }
-        }
-
-        .floating-light {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0;
-            animation: floatGlow 12s infinite linear;
-            filter: blur(3px);
-        }
-
-        @keyframes floatGlow {
-            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
-            50% { opacity: 0.5; }
-            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
-        }
-
-        /* --- ANIMAÇÕES --- */
-        @keyframes floating {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        @keyframes marquee-dynamic {
-            0% { transform: translateX(var(--marquee-start)); }
-            100% { transform: translateX(var(--marquee-end)); }
-        }
-
-        /* --- ESTILO DO LETREIRO --- */
-        .container-letreiro-wrs {
-            width: 100%;
-            max-width: 960px;
-            height: 100px;
-            margin: 0 auto 20px auto;
-            position: relative;
-            border-radius: 12px;
-            border: 2px solid #007bff;
-            overflow: hidden;
-            background: #001133;
-            display: flex;
-            align-items: center;
-            box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
-        }
-
-        .texto-letreiro-wrapper {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            overflow: hidden;
-            white-space: nowrap;
-        }
-
-        .texto-letreiro-wrapper span {
-            display: inline-block;
-            font-size: 2.2em;
-            font-weight: bold;
-            color: #fff;
-            text-shadow: 0 0 10px #007bff;
-            animation: marquee-dynamic 15s linear infinite;
-        }
-
-        .gradient-text-anim {
-            background: linear-gradient(270deg, #ffffff, #007bff, #ffffff, #007bff);
-            background-size: 400% 400%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: gradientMove 5s ease infinite;
-        }
-
-        .gradient-btn-anim {
-            background: linear-gradient(270deg, #007bff, #ffffff, #007bff, #ffffff);
-            background-size: 400% 400%;
-            color: #000033;
-            border: none;
-            padding: 10px 20px;
-            font-size: 1em;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 5px;
-            animation: gradientMove 5s ease infinite;
-            transition: box-shadow 0.3s ease, transform 0.2s;
-        }
-
-        #btn-entrar {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2em;
-            animation: gradientMove 5s ease infinite, floating 3s ease-in-out infinite;
-        }
-
-        .gradient-btn-anim:hover {
-            box-shadow: 0 0 20px #007bff, 0 0 40px #007bff;
-            transform: scale(1.05);
-        }
-
-        .animated-bar {
-            background: linear-gradient(90deg, #007bff, #00c6ff, #007bff);
-            background-size: 200% auto;
-            padding: 8px 0;
-            border-radius: 4px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            display: flex;
-        }
-
-        .animated-bar span {
-            display: inline-block;
-            color: #000;
-            animation: marquee-dynamic 12s linear infinite;
-            will-change: transform;
-        }
-
-        /* --- PLAYER DE MÚSICA WRS --- */
-        .wrs-music-player {
-            max-width: 960px;
-            margin: 0 auto 25px auto;
-            background: linear-gradient(270deg, #007bff, #ffffff, #007bff);
-            background-size: 400% 400%;
-            animation: gradientMove 8s ease infinite;
-            padding: 10px 15px;
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            box-shadow: 0 0 20px rgba(0, 123, 255, 0.4);
-            border: 2px solid #fff;
-        }
-
-        .player-controls { display: flex; align-items: center; gap: 8px; }
-        .play-btn {
-            background: #001133;
-            color: white;
-            border: none;
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.3s;
-        }
-        .play-btn:hover { background: #007bff; transform: scale(1.1); }
-
-        .track-info {
-            flex-grow: 1;
-            color: #001133;
-            font-size: 0.85em;
-            font-weight: bold;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            text-align: left;
-        }
-
-        .volume-container { display: flex; align-items: center; gap: 5px; }
-        .volume-slider { cursor: pointer; accent-color: #001133; width: 70px; }
-
-        /* --- RODAPÉ --- */
-        footer {
-            margin-top: 40px;
-            padding: 15px 0;
-            text-align: center;
-            width: 100%;
-        }
-
-        .neon-footer-text {
-            font-size: 0.9em;
-            font-weight: normal;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            background: linear-gradient(270deg, #007bff, #ffffff, #00c6ff, #ffffff);
-            background-size: 400% 400%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: gradientMove 5s ease infinite;
-            filter: drop-shadow(0 0 5px #007bff);
-            opacity: 0.8;
-        }
-
-        /* --- ESTRUTURA DE TELAS --- */
-        #intro-screen {
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            width: 100%; height: 100%; position: absolute; z-index: 10;
-            transition: opacity 1s;
-        }
-
-        #gallery-screen {
-            display: none; opacity: 0; width: 100%; height: 100%;
-            position: absolute; z-index: 5; transition: opacity 1s;
-            overflow-y: auto; padding: 20px; box-sizing: border-box;
-            color: white; text-align: center;
-        }
-
-        #gallery-screen.active { display: block; opacity: 1; }
-
-        .profile-frame {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 3px solid #fff;
-            margin: 10px auto;
-            overflow: hidden;
-            box-shadow: 0 0 20px rgba(255,255,255,0.5);
-            animation: floating 4s ease-in-out infinite;
-        }
-        .profile-frame img { width: 100%; height: 100%; object-fit: cover; }
-
-        .nav-buttons { margin: 20px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-
-        .content-section { display: none; margin-top: 20px; max-width: 1000px; margin-left: auto; margin-right: auto; }
-        .content-section.active { display: block; }
-
-        /* GALERIA EM COLUNA: cada GIF/Pcback/Pstyle fica em uma linha */
-        .gif-grid {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 18px;
-            margin-bottom: 30px;
-            width: 100%;
-        }
-        .grid-compact, .grid-normal { grid-template-columns: none; }
-
-        .gif-item {
-            width: 100%;
-            box-sizing: border-box;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 10px;
-            border-radius: 5px;
-            transition: 0.3s;
-        }
-        .gif-item:hover { box-shadow: 0 0 20px #00c6ff; transform: translateY(-3px); }
-        .gif-item img {
-            display: block;
-            width: 100%;
-            max-height: 650px;
-            object-fit: contain;
-            border-radius: 3px;
-        }
-        .gif-item span {
-            display: block;
-            padding: 8px 4px 2px;
-        }
-
-        .info-box {
-            background: rgba(0, 123, 255, 0.15);
-            border: 1px solid rgba(255,255,255,0.2);
-            padding: 15px; border-radius: 8px; transition: 0.3s ease; text-align: left;
-        }
-        .info-box:hover { box-shadow: 0 0 20px #00c6ff; transform: translateY(-5px); background: rgba(0, 123, 255, 0.25); }
-        .info-box h3 { border-bottom: 1px solid #007bff; color: #00c6ff; margin-top: 0; }
-
-        /* ===== NOVO VISUAL: ROXO NEON ===== */
-        :root {
-            --cor-fundo: #080510;
-            --roxo: #9333ea;
-            --lilas: #c084fc;
-            --rosa: #e879f9;
-            --brilho: rgba(168, 85, 247, .55);
-        }
-
-        body, html { background: #080510; color: #fff; }
-
-        .background-animation {
-            background:
-                radial-gradient(ellipse at 18% 22%, rgba(147, 51, 234, .38) 0%, transparent 42%),
-                radial-gradient(ellipse at 82% 78%, rgba(192, 38, 211, .25) 0%, transparent 44%),
-                radial-gradient(ellipse at 50% 50%, #1b0b2c 0%, #10091e 55%, #080510 100%);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* Fundo permanece visível atrás da introdução e da galeria */
-        #intro-screen, #gallery-screen {
-            z-index: 2;
-            background: transparent;
-        }
-
-        #gallery-screen {
-            background: linear-gradient(180deg, rgba(8, 5, 16, .12), rgba(8, 5, 16, .28));
-        }
-
-        .big-star {
-            background: #f5d0fe;
-            box-shadow: 0 0 12px #e879f9, 0 0 28px #a855f7;
-        }
-
-        .floating-light {
-            background: #a855f7 !important;
-            box-shadow: 0 0 35px #a855f7;
-            filter: blur(8px);
-        }
-
-        #intro-screen h1 {
-            text-shadow: 0 0 18px rgba(192, 132, 252, .65);
-        }
-
-        #gallery-screen > * {
-            position: relative;
-        }
-
-        #gallery-screen::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -1;
-            background:
-                radial-gradient(circle at 12% 18%, rgba(168, 85, 247, .12), transparent 28%),
-                radial-gradient(circle at 88% 72%, rgba(232, 121, 249, .10), transparent 30%);
-        }
-
-        .container-letreiro-wrs {
-            background: linear-gradient(120deg, #160b2b, #301052, #160b2b);
-            border: 2px solid #c084fc;
-            box-shadow: 0 0 15px #9333ea, inset 0 0 20px #6b21a8;
-            border-radius: 18px;
-        }
-
-        .texto-letreiro-wrapper span { text-shadow: 0 0 10px #c084fc, 0 0 25px #9333ea; }
-
-        .gradient-text-anim {
-            background: linear-gradient(270deg, #fff, #e9d5ff, #c084fc, #f0abfc, #fff);
-            background-size: 400% 400%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 0 9px #9333ea);
-        }
-
-        .gradient-btn-anim {
-            background: linear-gradient(135deg, #9333ea, #c026d3, #7e22ce);
-            background-size: 300% 300%;
-            color: white;
-            border: 1px solid #e9d5ff;
-            border-radius: 12px;
-            box-shadow: 0 0 12px rgba(147, 51, 234, .5);
-            animation: gradientMove 6s ease infinite;
-        }
-
-        .gradient-btn-anim:hover {
-            box-shadow: 0 0 15px #c084fc, 0 0 35px #9333ea;
-            transform: translateY(-3px) scale(1.04);
-        }
-
-        #btn-entrar {
-            border: 2px solid #e9d5ff;
-            border-radius: 50%;
-            background: radial-gradient(circle, #c026d3, #6b21a8);
-            box-shadow: 0 0 20px #a855f7, 0 0 55px rgba(192, 38, 211, .6);
-        }
-
-        .animated-bar {
-            background: linear-gradient(90deg, #6b21a8, #c026d3, #9333ea);
-            box-shadow: 0 0 15px rgba(168, 85, 247, .4);
-            border: 1px solid #d8b4fe;
-        }
-
-        .animated-bar span { color: white; text-shadow: 0 0 8px #fff; }
-
-        .wrs-music-player {
-            background: linear-gradient(120deg, #1b0b2c, #6b21a8, #301052);
-            border: 1px solid #d8b4fe;
-            border-radius: 18px;
-            box-shadow: 0 0 18px rgba(168, 85, 247, .55);
-        }
-
-        .play-btn {
-            background: #160b2b;
-            color: #f5d0fe;
-            border: 1px solid #c084fc;
-            box-shadow: 0 0 8px rgba(168, 85, 247, .4);
-        }
-
-        .play-btn:hover {
-            background: #c026d3;
-            color: white;
-            box-shadow: 0 0 18px #e879f9;
-        }
-
-        .track-info { color: white; text-shadow: 0 0 8px #c084fc; }
-        .volume-slider { accent-color: #e879f9; }
-
-        .profile-frame {
-            border: 3px solid #d8b4fe;
-            box-shadow: 0 0 18px #9333ea, 0 0 38px rgba(192, 38, 211, .5);
-        }
-
-        .gif-item {
-            background: linear-gradient(145deg, rgba(45, 17, 69, .95), rgba(19, 8, 32, .95));
-            border: 1px solid rgba(192, 132, 252, .45);
-            border-radius: 12px;
-            box-shadow: 0 0 10px rgba(147, 51, 234, .15);
-            overflow: hidden;
-        }
-
-        .gif-item:hover {
-            border-color: #e879f9;
-            box-shadow: 0 0 15px #9333ea, 0 0 30px rgba(232, 121, 249, .4);
-            transform: translateY(-6px);
-        }
-
-        .gif-item img { border-radius: 8px; }
-
-        .info-box {
-            background: linear-gradient(145deg, rgba(66, 25, 94, .65), rgba(24, 10, 39, .9));
-            border: 1px solid rgba(192, 132, 252, .5);
-            border-radius: 14px;
-            box-shadow: 0 0 12px rgba(147, 51, 234, .2);
-        }
-
-        .info-box:hover {
-            background: rgba(91, 33, 138, .65);
-            box-shadow: 0 0 18px #9333ea, 0 0 30px rgba(232, 121, 249, .3);
-        }
-
-        .info-box h3 {
-            color: #e9d5ff;
-            border-bottom-color: #c026d3;
-            text-shadow: 0 0 8px #9333ea;
-        }
-
-        .neon-footer-text {
-            background: linear-gradient(270deg, #fff, #c084fc, #e879f9, #fff);
-            background-size: 400% 400%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 0 8px #a855f7);
-        }
-
-        #custom-alert {
-            background: rgba(25, 8, 40, .97);
-            border: 2px solid #c084fc;
-            box-shadow: 0 0 25px #9333ea;
-            border-radius: 16px;
-        }
-
-        @media (max-width: 600px) {
-            #intro-screen h1 { font-size: 2.5em !important; text-align: center; }
-            #btn-entrar { width: 115px; height: 115px; }
-            .profile-frame { width: 150px; height: 150px; }
-            .wrs-music-player { flex-wrap: wrap; border-radius: 16px; justify-content: center; }
-            .track-info { min-width: 100%; text-align: center; }
-            .container-letreiro-wrs { height: 75px; }
-            .texto-letreiro-wrapper span { font-size: 1.6em; }
-            .gif-item { padding: 7px; }
-            .gif-item img { max-height: 420px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeria Visual</title>
+<style>
+:root{--bg:#f3f0e9;--paper:#fffdf8;--ink:#202522;--muted:#7c827b;--accent:#d9ff62;--accent2:#b7d83d;--line:#e5e2d9;--dark:#202522}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);user-select:none}
+button{font:inherit}
+.background-animation{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 80% 15%,rgba(217,255,98,.22),transparent 28%),radial-gradient(circle at 5% 90%,rgba(32,37,34,.06),transparent 30%),var(--bg)}
+.big-star,.floating-light{position:absolute;border-radius:50%;background:#c8ed55;filter:blur(2px);opacity:.35;animation:drift 12s ease-in-out infinite alternate}
+.big-star{width:5px;height:5px;box-shadow:0 0 15px #b7d83d}
+.floating-light{width:90px;height:90px;filter:blur(35px);opacity:.15}
+@keyframes drift{to{transform:translate3d(25px,-35px,0);opacity:.65}}
+#custom-alert{display:none;position:fixed;z-index:99;left:50%;top:24px;transform:translateX(-50%);background:var(--dark);color:white;border:1px solid var(--accent);padding:14px 22px;border-radius:12px;box-shadow:0 12px 40px #0003;font-weight:700}
+#intro-screen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#202522 0%,#303a30 65%,#465238 100%);color:white;transition:opacity .7s}
+.intro-card{width:min(720px,100%);padding:clamp(30px,7vw,70px);border:1px solid #ffffff26;border-radius:28px;background:#ffffff0b;backdrop-filter:blur(14px);box-shadow:0 30px 90px #0004;position:relative;overflow:hidden}
+.intro-card:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--accent);filter:blur(90px);opacity:.2;right:-70px;top:-90px}
+.eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:800}
+#intro-screen h1{font-size:clamp(42px,8vw,82px);line-height:.95;letter-spacing:-4px;margin:20px 0 16px;max-width:600px}
+.intro-card p{color:#d5d9d1;line-height:1.7;max-width:440px}
+#btn-entrar{margin-top:24px;background:var(--accent);color:var(--dark);border:0;border-radius:999px;padding:16px 30px;font-weight:900;cursor:pointer;box-shadow:0 8px 28px #d9ff6240;transition:.25s}
+#btn-entrar:hover{transform:translateY(-3px);box-shadow:0 12px 35px #d9ff6266}
+#gallery-screen{display:none;position:fixed;inset:0;z-index:2;overflow-y:auto;padding:28px;opacity:0;transition:opacity .7s}
+#gallery-screen.active{display:block;opacity:1}
+.layout{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:28px;background:var(--dark);color:white;border-radius:24px;padding:22px 16px;min-height:calc(100vh - 56px);display:flex;flex-direction:column;box-shadow:0 18px 45px #20252218}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 24px;border-bottom:1px solid #ffffff1c}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--accent);color:var(--dark);display:grid;place-items:center;font-size:20px;font-weight:1000}
+.brand strong{display:block;font-size:15px;letter-spacing:1px}.brand small{color:#aeb6aa;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.nav-label{margin:24px 10px 10px;color:#8e998b;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.nav-buttons{display:flex;flex-direction:column;gap:7px}
+.nav-buttons button{width:100%;text-align:left;border:0;background:transparent;color:#c5ccc1;padding:13px 14px;border-radius:12px;cursor:pointer;transition:.2s;font-weight:650}
+.nav-buttons button:hover,.nav-buttons button.active{background:var(--accent);color:var(--dark);transform:translateX(3px)}
+.sidebar-note{margin-top:auto;padding:18px 10px 4px;color:#9ca69a;font-size:11px;line-height:1.6}
+.main{min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 20px;padding:4px 2px}
+.topbar .crumb{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.status{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-size:11px;font-weight:800;color:#596052}
+.status i{width:7px;height:7px;background:#9bc52d;border-radius:50%;box-shadow:0 0 0 4px #d9ff624f}
+.hero{position:relative;overflow:hidden;min-height:230px;padding:34px 38px;border-radius:26px;background:var(--dark);color:white;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 18px 40px #20252218}
+.hero:after{content:"";position:absolute;width:360px;height:360px;right:3%;top:-190px;border:1px solid #d9ff6250;border-radius:50%;box-shadow:0 0 0 35px #d9ff6210,0 0 0 75px #d9ff6209}
+.hero-copy{position:relative;z-index:1}.hero h2{font-size:clamp(34px,5vw,58px);letter-spacing:-3px;line-height:.98;margin:12px 0}
+.hero p{color:#c4ccc0;margin:0;max-width:460px;line-height:1.6;font-size:13px}
+.profile-frame{width:116px;height:116px;flex:0 0 116px;border-radius:24px;overflow:hidden;border:4px solid #d9ff62;transform:rotate(4deg);box-shadow:0 14px 35px #0005;position:relative;z-index:1}
+.profile-frame img{width:100%;height:100%;object-fit:cover}
+.content-section{display:none;margin-top:22px}.content-section.active{display:block}
+.home-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:18px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 24px #20252208}
+.panel h3{margin:0 0 10px;font-size:15px;letter-spacing:-.3px}.panel p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.music-panel{background:var(--accent);border:0}
+.wrs-music-player{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.player-controls{display:flex;gap:6px}
+.play-btn{width:36px;height:36px;border:0;border-radius:50%;background:var(--dark);color:white;cursor:pointer;font-weight:900;transition:.2s}
+.play-btn:hover{transform:scale(1.08);background:#465238}
+.track-info{flex:1;min-width:130px;font-size:12px;font-weight:800;color:var(--dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.volume-container{display:flex;align-items:center;gap:6px;font-size:14px}.volume-slider{width:76px;accent-color:var(--dark);cursor:pointer}
+.marquee{margin:18px 0 12px;padding:13px 17px;background:#e8e9df;border-radius:12px;overflow:hidden;color:#596052;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.marquee span{display:block;white-space:nowrap;animation:scroll 18s linear infinite}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 2px 14px}
+.section-heading h2{font-size:26px;letter-spacing:-1px;margin:0}.section-heading span{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.category-block{margin-bottom:28px}
+.animated-bar{display:flex;align-items:center;gap:12px;margin:20px 0 12px;color:var(--ink);font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.animated-bar:before{content:"";width:24px;height:4px;background:var(--accent2);border-radius:8px}
+/* Cada item fica em uma linha; basta duplicar um .gif-item para adicionar outro. */
+.gif-grid{display:flex;flex-direction:column;gap:14px;margin-bottom:24px;width:100%}
+.gif-item{width:100%;min-width:0;background:var(--paper);border:1px solid var(--line);padding:8px;border-radius:16px;overflow:hidden;box-shadow:0 7px 22px #2025220a;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:zoom-in}
+.gif-item:hover{transform:translateY(-3px);border-color:#b7d83d;box-shadow:0 15px 30px #20252218}
+.gif-item img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;border-radius:10px;background:#e8e9df}
+.gif-item span{display:block;padding:10px 5px 4px;text-align:left;font-size:11px;color:#596052;font-weight:800;letter-spacing:.4px}
+.info-box{background:var(--paper);border:1px solid var(--line);padding:20px;border-radius:18px;text-align:left;transition:.2s}
+.info-box:hover{transform:translateY(-4px);border-color:#c5df6a}
+.info-box h3{font-size:14px;margin:0 0 9px}.info-box p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+footer{text-align:center;padding:30px 0 18px;color:#858b80;font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:800}
+#gallery-screen::-webkit-scrollbar{width:9px}#gallery-screen::-webkit-scrollbar-thumb{background:#c4c8b9;border-radius:20px;border:2px solid var(--bg)}
+/* Janela de zoom */
+#image-zoom{display:none;position:fixed;inset:0;z-index:1000;background:rgba(12,15,12,.92);align-items:center;justify-content:center;padding:35px;cursor:zoom-out;backdrop-filter:blur(5px)}
+#image-zoom.open{display:flex}
+#image-zoom img{display:block;max-width: min(95vw,1500px);max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 20px 70px #0009;cursor:default}
+#zoom-close{position:absolute;top:18px;right:24px;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:white;font-size:28px;line-height:1;cursor:pointer}
+#zoom-caption{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-size:12px;letter-spacing:1px}
+@media(max-width:850px){#gallery-screen{padding:14px}.layout{grid-template-columns:1fr;gap:14px}.sidebar{position:relative;top:auto;min-height:0;padding:14px}.brand{padding-bottom:12px}.nav-label,.sidebar-note{display:none}.nav-buttons{flex-direction:row;overflow-x:auto;padding-top:12px}.nav-buttons button{width:auto;white-space:nowrap;text-align:center;padding:11px 13px}.hero{min-height:190px;padding:25px}.profile-frame{width:90px;height:90px;flex-basis:90px}.home-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.hero{align-items:flex-start}.hero h2{font-size:38px}.profile-frame{width:70px;height:70px;flex-basis:70px;border-radius:17px}.gif-item{padding:6px}.gif-item img{max-height:280px}.gif-item span{font-size:10px}.topbar{align-items:flex-start;flex-direction:column}.volume-container{margin-left:auto}#image-zoom{padding:14px}#image-zoom img{max-width:96vw;max-height:85vh}}
+</style>
 </head>
 <body oncontextmenu="return showAlert(event)">
+<div id="custom-alert">Conteúdo protegido</div>
+<div class="background-animation">
+  <div class="big-star" style="top:12%;left:18%"></div><div class="big-star" style="top:68%;left:83%;animation-delay:2s"></div>
+  <div class="floating-light" style="top:20%;left:72%"></div><div class="floating-light" style="top:75%;left:12%;animation-delay:4s"></div>
+</div>
 
-    <div id="custom-alert">Copyright - Acesso Proibido</div>
+<section id="intro-screen">
+  <div class="intro-card">
+    <div class="eyebrow">Coleção visual • edição especial</div>
+    <h1>Um espaço para<br>criar e inspirar.</h1>
+    <p>Explore uma coleção de GIFs, pcbacks e composições visuais em um ambiente feito para destacar cada detalhe.</p>
+    <button id="btn-entrar">ACESSAR GALERIA ↗</button>
+  </div>
+</section>
 
-    <div class="background-animation">
-        <div class="big-star" style="width: 6px; height: 6px; top: 10%; left: 15%;"></div>
-        <div class="big-star" style="width: 8px; height: 8px; top: 40%; left: 85%; animation-delay: 1s;"></div>
-        <div class="big-star" style="width: 10px; height: 10px; top: 80%; left: 50%; animation-delay: 0.5s;"></div>
-        <div class="floating-light" style="width: 50px; height: 50px; left: 10%; background: #007bff; animation-delay: 0s;"></div>
-        <div class="floating-light" style="width: 60px; height: 60px; left: 45%; background: #00c6ff; animation-delay: 8s;"></div>
-    </div>
+<div id="gallery-screen">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">G.</div><div><strong>VISUAL ARCHIVE</strong><small>Galeria criativa</small></div></div>
+      <div class="nav-label">Navegação</div>
+      <nav class="nav-buttons">
+        <button id="btn-home" class="active">⌂ &nbsp; Visão geral</button>
+        <button id="btn-gifs">▧ &nbsp; Gifs</button>
+        <button id="btn-pcback">▤ &nbsp; Pcback Gif</button>
+        <button id="btn-pstyle">✳ &nbsp; Pstyle Gif</button>
+        <button id="btn-pcback-est">▣ &nbsp; Pcback Estático</button>
+        <button id="btn-pstyle-est">▧ &nbsp; Pstyle Estático</button>
+      </nav>
+      <div class="sidebar-note">Uma coleção de ideias, movimentos e detalhes.<br>Explore à vontade.</div>
+    </aside>
 
-    <div id="intro-screen">
-        <h1 class="gradient-text-anim" style="font-size: 4em;">Galeria de Gifs</h1>
-        <button class="gradient-btn-anim" id="btn-entrar">Entrar</button>
-    </div>
-
-    <div id="gallery-screen">
+    <main class="main">
+      <div class="topbar"><div class="crumb">Biblioteca / Conteúdo visual</div><div class="status"><i></i> COLEÇÃO DISPONÍVEL</div></div>
+      <header class="hero">
+        <div class="hero-copy"><div class="eyebrow">Bem-vindo à coleção</div><h2>GALERIA<br>VISUAL.</h2><p>Gifs, efeitos e peças visuais reunidos em um só lugar.</p></div>
         <div class="profile-frame"><img src="https://i.imgur.com/Z8OtVir.jpeg"></div>
-        <h2 class="gradient-text-anim" style="font-size: 2.5em;">GALERIA</h2>
+      </header>
 
-        <div class="nav-buttons">
-            <button class="gradient-btn-anim" id="btn-home">Home</button>
-            <button class="gradient-btn-anim" id="btn-gifs">Gifs</button>
-            <button class="gradient-btn-anim" id="btn-pcback">Pcback Gif</button>
-            <button class="gradient-btn-anim" id="btn-pstyle">Pstyle Gif</button>
-            <button class="gradient-btn-anim" id="btn-pcback-est">Pcback Estático</button>
-            <button class="gradient-btn-anim" id="btn-pstyle-est">Pstyle Estático</button>
+      <section id="section-home" class="content-section active">
+        <div class="section-heading"><h2>Visão geral</h2><span>Explore a coleção</span></div>
+        <div class="panel music-panel">
+          <div class="eyebrow" style="color:#465238;margin-bottom:12px">Trilha sonora</div>
+          <div class="wrs-music-player">
+            <div class="player-controls"><button class="play-btn" id="music-prev">«</button><button class="play-btn" id="music-play-pause">▶</button><button class="play-btn" id="music-next">»</button></div>
+            <div class="track-info" id="music-track-name">Carregando...</div>
+            <div class="volume-container"><span>🔊</span><input type="range" class="volume-slider" id="music-volume" min="0" max="1" step="0.1" value="0.5"></div>
+            <audio id="audio-element"></audio>
+          </div>
         </div>
-
-        <div id="section-home" class="content-section active">
-            <div class="wrs-music-player">
-                <div class="player-controls">
-                    <button class="play-btn" id="music-prev">«</button>
-                    <button class="play-btn" id="music-play-pause">▶</button>
-                    <button class="play-btn" id="music-next">»</button>
-                </div>
-                <div class="track-info" id="music-track-name">Carregando...</div>
-                <div class="volume-container">
-                    <span style="color: #001133;">🔊</span>
-                    <input type="range" class="volume-slider" id="music-volume" min="0" max="1" step="0.1" value="0.5">
-                </div>
-                <audio id="audio-element"></audio>
-            </div>
-
-            <div class="container-letreiro-wrs">
-                <div class="texto-letreiro-wrapper">
-                    <span>Gifs / Pcback Gif / Pstyle Gif / Estáticos / Design Personalizado</span>
-                </div>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
-                <div class="info-box"><h3>Sobre Mim</h3><p>Bem-vindo à minha galeria pessoal de efeitos e composições visuais.</p></div>
-                <div class="info-box"><h3>Dicas</h3><p>Use os GIFs como backgrounds ou elements de transição em seus projetos.</p></div>
-                <div class="info-box"><h3>Sell ID</h3><p>Para encomendas ou uso comercial, entre em contato via Discord ou direct.</p></div>
-            </div>
+        <div class="marquee"><span>GIFS &nbsp; / &nbsp; PCBACK GIF &nbsp; / &nbsp; PSTYLE GIF &nbsp; / &nbsp; ESTÁTICOS &nbsp; / &nbsp; DESIGN PERSONALIZADO</span></div>
+        <div class="home-grid">
+          <div class="panel"><h3>Sobre a galeria</h3><p>Bem-vindo à minha galeria pessoal de efeitos e composições visuais. Aqui você encontra diferentes estilos e referências para seus projetos.</p></div>
+          <div class="panel"><h3>Explore e inspire-se</h3><p>Escolha uma categoria no menu lateral e confira os modelos disponíveis. Use os GIFs como backgrounds ou elementos de transição.</p></div>
         </div>
-
-        <div id="section-gifs" class="content-section">
-            <div class="animated-bar"><span>Modelo Afterefects 400 XATS </span></div>
-            <div class="gif-grid grid-compact">
-                <div class="gif-item"><img src="https://imgur.com/5HxfNaB.gif"><span>After 1</span></div>
-                <div class="gif-item"><img src="https://imgur.com/FILAVQP.gif"><span>After 2</span></div>
-                <div class="gif-item"><img src="https://imgur.com/5IoR515.gif"><span>After 3</span></div>
-                <div class="gif-item"><img src="https://imgur.com/KUQ1WsX.gif"><span>After 4</span></div>
-                <div class="gif-item"><img src="https://imgur.com/ZuaO9n5.gif"><span>After 5</span></div>
-            </div>
-
-            <div class="animated-bar"><span>Modelo Blufftitler 350 XATS </span></div>
-            <div class="gif-grid grid-compact">
-                <div class="gif-item"><img src="https://imgur.com/5HxfNaB.gif"><span>After 1</span></div>
-                <div class="gif-item"><img src="https://imgur.com/FILAVQP.gif"><span>After 2</span></div>
-                <div class="gif-item"><img src="https://imgur.com/5IoR515.gif"><span>After 3</span></div>
-                <div class="gif-item"><img src="https://imgur.com/KUQ1WsX.gif"><span>After 4</span></div>
-                <div class="gif-item"><img src="https://imgur.com/ZuaO9n5.gif"><span>After 5</span></div>
-            </div>
-
-            <div class="animated-bar"><span>Modelo Canva 350 XATS </span></div>
-            <div class="gif-grid grid-compact">
-                <div class="gif-item"><img src="https://imgur.com/5HxfNaB.gif"><span>After 1</span></div>
-                <div class="gif-item"><img src="https://imgur.com/FILAVQP.gif"><span>After 2</span></div>
-                <div class="gif-item"><img src="https://imgur.com/5IoR515.gif"><span>After 3</span></div>
-                <div class="gif-item"><img src="https://imgur.com/KUQ1WsX.gif"><span>After 4</span></div>
-                <div class="gif-item"><img src="https://imgur.com/ZuaO9n5.gif"><span>After 5</span></div>
-            </div>
-
-            <div class="animated-bar"><span>Modelo Photoscape - 300 XATS </span></div>
-            <div class="gif-grid grid-compact">
-                <div class="gif-item"><img src="https://imgur.com/5HxfNaB.gif"><span>After 1</span></div>
-                <div class="gif-item"><img src="https://imgur.com/FILAVQP.gif"><span>After 2</span></div>
-                <div class="gif-item"><img src="https://imgur.com/5IoR515.gif"><span>After 3</span></div>
-                <div class="gif-item"><img src="https://imgur.com/KUQ1WsX.gif"><span>After 4</span></div>
-                <div class="gif-item"><img src="https://imgur.com/ZuaO9n5.gif"><span>After 5</span></div>
-            </div>
-
-            <div class="animated-bar"><span>Modelo Santa - 300 XATS </span></div>
-            <div class="gif-grid grid-compact">
-                <div class="gif-item"><img src="https://imgur.com/5HxfNaB.gif"><span>After 1</span></div>
-                <div class="gif-item"><img src="https://imgur.com/FILAVQP.gif"><span>After 2</span></div>
-                <div class="gif-item"><img src="https://imgur.com/5IoR515.gif"><span>After 3</span></div>
-                <div class="gif-item"><img src="https://imgur.com/KUQ1WsX.gif"><span>After 4</span></div>
-                <div class="gif-item"><img src="https://imgur.com/ZuaO9n5.gif"><span>After 5</span></div>
-            </div>
+        <div class="home-grid">
+          <div class="info-box"><h3>✦ Modelos e efeitos</h3><p>Uma seleção de estilos para personalizar seus espaços e projetos.</p></div>
+          <div class="info-box"><h3>✦ Encomendas</h3><p>Para encomendas ou uso comercial, entre em contato via Discord ou direct.</p></div>
         </div>
+      </section>
 
-        <div id="section-pcback" class="content-section">
-            <div class="animated-bar"><span>Pcback Gifs 450 XATS </span></div>
-            <div class="gif-grid grid-normal">
-                <div class="gif-item"><img src="https://i.imgur.com/Bc44812.png"><span>Pcback 1</span></div>
-                <div class="gif-item"><img src="https://i.imgur.com/Bc44812.png"><span>Pcback 2</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 3</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 4</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 5</span></div>
-            </div>
+      <section id="section-gifs" class="content-section">
+        <div class="section-heading"><h2>Gifs</h2><span>Modelos animados</span></div>
+        <div class="animated-bar"><span>Modelo Afterefects 400 XATS</span></div>
+        <div class="gif-grid">
+          <div class="gif-item"><img src="https://imgur.com/5HxfNaB.gif"><span>After 1</span></div>
+          <div class="gif-item"><img src="https://imgur.com/FILAVQP.gif"><span>After 2</span></div>
+          <div class="gif-item"><img src="https://imgur.com/5IoR515.gif"><span>After 3</span></div>
+          <div class="gif-item"><img src="https://imgur.com/KUQ1WsX.gif"><span>After 4</span></div>
+          <div class="gif-item"><img src="https://imgur.com/ZuaO9n5.gif"><span>After 5</span></div>
         </div>
-
-        <div id="section-pstyle" class="content-section">
-            <div class="animated-bar"><span>Pstyle GIFs 350 XATS</span></div>
-            <div class="gif-grid grid-normal">
-                <div class="gif-item"><img src="https://i.imgur.com/FoW5FXN.gif"><span>Pstyle 1</span></div>
-                <div class="gif-item"><img src="https://i.imgur.com/FoW5FXN.gif"><span>Pstyle 2</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 3</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 4</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 5</span></div>
-            </div>
+        <div class="animated-bar"><span>Modelo Blufftitler 350 XATS</span></div>
+        <div class="gif-grid">
+          <div class="gif-item"><img src="https://imgur.com/5HxfNaB.gif"><span>After 1</span></div>
+          <div class="gif-item"><img src="https://imgur.com/FILAVQP.gif"><span>After 2</span></div>
+          <div class="gif-item"><img src="https://imgur.com/5IoR515.gif"><span>After 3</span></div>
+          <div class="gif-item"><img src="https://imgur.com/KUQ1WsX.gif"><span>After 4</span></div>
+          <div class="gif-item"><img src="https://imgur.com/ZuaO9n5.gif"><span>After 5</span></div>
         </div>
-
-        <div id="section-pcback-est" class="content-section">
-            <div class="animated-bar"><span>Pcback Estático 300 XATS </span></div>
-            <div class="gif-grid grid-normal">
-                <div class="gif-item"><img src="https://i.imgur.com/Bc44812.png"><span>Pcback 1</span></div>
-                <div class="gif-item"><img src="https://i.imgur.com/Bc44812.png"><span>Pcback 2</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 3</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 4</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pcback 5</span></div>
-            </div>
+        <div class="animated-bar"><span>Modelo Canva 350 XATS</span></div>
+        <div class="gif-grid">
+          <div class="gif-item"><img src="https://imgur.com/5HxfNaB.gif"><span>After 1</span></div>
+          <div class="gif-item"><img src="https://imgur.com/FILAVQP.gif"><span>After 2</span></div>
+          <div class="gif-item"><img src="https://imgur.com/5IoR515.gif"><span>After 3</span></div>
+          <div class="gif-item"><img src="https://imgur.com/KUQ1WsX.gif"><span>After 4</span></div>
+          <div class="gif-item"><img src="https://imgur.com/ZuaO9n5.gif"><span>After 5</span></div>
         </div>
-
-        <div id="section-pstyle-est" class="content-section">
-            <div class="animated-bar"><span>Pstyle Estático 250 XATS </span></div>
-            <div class="gif-grid grid-normal">
-                <div class="gif-item"><img src="https://i.imgur.com/FoW5FXN.gif"><span>Pstyle 1</span></div>
-                <div class="gif-item"><img src="https://i.imgur.com/FoW5FXN.gif"><span>Pstyle 2</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 3</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 4</span></div>
-                <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 5</span></div>
-            </div>
+        <div class="animated-bar"><span>Modelo Photoscape - 300 XATS</span></div>
+        <div class="gif-grid">
+          <div class="gif-item"><img src="https://imgur.com/5HxfNaB.gif"><span>After 1</span></div>
+          <div class="gif-item"><img src="https://imgur.com/FILAVQP.gif"><span>After 2</span></div>
+          <div class="gif-item"><img src="https://imgur.com/5IoR515.gif"><span>After 3</span></div>
+          <div class="gif-item"><img src="https://imgur.com/KUQ1WsX.gif"><span>After 4</span></div>
+          <div class="gif-item"><img src="https://imgur.com/ZuaO9n5.gif"><span>After 5</span></div>
         </div>
+        <div class="animated-bar"><span>Modelo Santa - 300 XATS</span></div>
+        <div class="gif-grid">
+          <div class="gif-item"><img src="https://imgur.com/5HxfNaB.gif"><span>After 1</span></div>
+          <div class="gif-item"><img src="https://imgur.com/FILAVQP.gif"><span>After 2</span></div>
+          <div class="gif-item"><img src="https://imgur.com/5IoR515.gif"><span>After 3</span></div>
+          <div class="gif-item"><img src="https://imgur.com/KUQ1WsX.gif"><span>After 4</span></div>
+          <div class="gif-item"><img src="https://imgur.com/ZuaO9n5.gif"><span>After 5</span></div>
+        </div>
+      </section>
 
-        <footer>
-            <div class="neon-footer-text">Galeria exclusiva 2026</div>
-        </footer>
-    </div>
+      <section id="section-pcback" class="content-section">
+        <div class="section-heading"><h2>Pcback Gif</h2><span>Peças animadas</span></div>
+        <div class="animated-bar"><span>Pcback Gifs 450 XATS</span></div>
+        <div class="gif-grid">
+          <div class="gif-item"><img src="https://i.imgur.com/9vSzDfj.png"><span>Pcback 1</span></div>
+          <div class="gif-item"><img src="https://i.imgur.com/9vSzDfj.png"><span>Pcback 2</span></div>
+          <div class="gif-item"><img src="LINK AQUI"><span>Pcback 3</span></div>
+          <div class="gif-item"><img src="LINK AQUI"><span>Pcback 4</span></div>
+        </div>
+      </section>
+      <section id="section-pstyle" class="content-section">
+        <div class="section-heading"><h2>Pstyle Gif</h2><span>Peças animadas</span></div>
+        <div class="animated-bar"><span>Pstyle GIFs 350 XATS</span></div>
+        <div class="gif-grid">
+          <div class="gif-item"><img src="https://i.imgur.com/4P6kTS6.gif"><span>Pstyle 1</span></div>
+          <div class="gif-item"><img src="https://i.imgur.com/4P6kTS6.gif"><span>Pstyle 2</span></div>
+          <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 3</span></div>
+          <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 4</span></div>
+        </div>
+      </section>
+      <section id="section-pcback-est" class="content-section">
+        <div class="section-heading"><h2>Pcback Estático</h2><span>Imagens</span></div>
+        <div class="animated-bar"><span>Pcback Estático 300 XATS</span></div>
+        <div class="gif-grid">
+          <div class="gif-item"><img src="https://i.imgur.com/9vSzDfj.png"><span>Pcback 1</span></div>
+          <div class="gif-item"><img src="https://i.imgur.com/9vSzDfj.png"><span>Pcback 2</span></div>
+          <div class="gif-item"><img src="LINK AQUI"><span>Pcback 3</span></div>
+          <div class="gif-item"><img src="LINK AQUI"><span>Pcback 4</span></div>
+        </div>
+      </section>
+      <section id="section-pstyle-est" class="content-section">
+        <div class="section-heading"><h2>Pstyle Estático</h2><span>Imagens</span></div>
+        <div class="animated-bar"><span>Pstyle Estático 250 XATS</span></div>
+        <div class="gif-grid">
+          <div class="gif-item"><img src="https://i.imgur.com/4P6kTS6.gif"><span>Pstyle 1</span></div>
+          <div class="gif-item"><img src="https://i.imgur.com/4P6kTS6.gif"><span>Pstyle 2</span></div>
+          <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 3</span></div>
+          <div class="gif-item"><img src="LINK AQUI"><span>Pstyle 4</span></div>
+        </div>
+      </section>
+      <footer>Galeria exclusiva 2026 · Visual Archive</footer>
+    </main>
+  </div>
+</div>
 
-    <script>
-        // CONFIGURAÇÃO DO PLAYER E PLAYLIST
-        const playlist = [
-            {
-                name: "Avicii - Without You (Sound Rush Hardstyle Bootleg",
-                url: "https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"
-            },
-            {
-                name: "Billie Eilish - Bad Guy (Tiesto Remix)",
-                url: "https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"
-            }
-        ];
+<!-- Zoom: abre ao clicar em qualquer imagem da galeria e fecha ao clicar no fundo ou no X. -->
+<div id="image-zoom" aria-hidden="true">
+  <button id="zoom-close" aria-label="Fechar zoom">&times;</button>
+  <img id="zoom-image" src="" alt="Imagem ampliada">
+  <div id="zoom-caption"></div>
+</div>
 
-        let currentTrack = 0;
-        const audio = document.getElementById('audio-element');
-        const playPauseBtn = document.getElementById('music-play-pause');
-        const trackName = document.getElementById('music-track-name');
+<script>
+const playlist = [
+  {name:"Avicii - Without You (Sound Rush Hardstyle Bootleg",url:"https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"},
+  {name:"Billie Eilish - Bad Guy (Tiesto Remix)",url:"https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"}
+];
+let currentTrack=0;
+const audio=document.getElementById('audio-element');
+const playPauseBtn=document.getElementById('music-play-pause');
+const trackName=document.getElementById('music-track-name');
+function loadTrack(index){audio.src=playlist[index].url;trackName.innerText=playlist[index].name;}
+playPauseBtn.onclick=()=>{if(audio.paused){audio.play().then(()=>playPauseBtn.innerText="Ⅱ").catch(()=>{});}else{audio.pause();playPauseBtn.innerText="▶";}};
+document.getElementById('music-next').onclick=()=>{currentTrack=(currentTrack+1)%playlist.length;loadTrack(currentTrack);audio.play().then(()=>playPauseBtn.innerText="Ⅱ").catch(()=>{});};
+document.getElementById('music-prev').onclick=()=>{currentTrack=(currentTrack-1+playlist.length)%playlist.length;loadTrack(currentTrack);audio.play().then(()=>playPauseBtn.innerText="Ⅱ").catch(()=>{});};
+document.getElementById('music-volume').oninput=e=>audio.volume=e.target.value;
+audio.volume=.5;loadTrack(currentTrack);
+function showAlert(e){if(e)e.preventDefault();const a=document.getElementById('custom-alert');a.style.display='block';setTimeout(()=>a.style.display='none',1800);return false;}
+document.addEventListener('keydown',e=>{if((e.ctrlKey&&['u','s','a'].includes(e.key.toLowerCase()))||e.key==='F12'||(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='i'))showAlert(e);});
+const intro=document.getElementById('intro-screen'),gallery=document.getElementById('gallery-screen');
+const sections=document.querySelectorAll('.content-section'),navButtons=document.querySelectorAll('.nav-buttons button');
+document.getElementById('btn-entrar').onclick=()=>{audio.play().then(()=>playPauseBtn.innerText='Ⅱ').catch(()=>{});intro.style.opacity='0';setTimeout(()=>{intro.style.display='none';gallery.classList.add('active');},700);};
+function show(id,button){sections.forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');navButtons.forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');gallery.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('btn-home').onclick=e=>show('section-home',e.currentTarget);
+document.getElementById('btn-gifs').onclick=e=>show('section-gifs',e.currentTarget);
+document.getElementById('btn-pcback').onclick=e=>show('section-pcback',e.currentTarget);
+document.getElementById('btn-pstyle').onclick=e=>show('section-pstyle',e.currentTarget);
+document.getElementById('btn-pcback-est').onclick=e=>show('section-pcback-est',e.currentTarget);
+document.getElementById('btn-pstyle-est').onclick=e=>show('section-pstyle-est',e.currentTarget);
 
-        function loadTrack(index) {
-            audio.src = playlist[index].url;
-            trackName.innerText = playlist[index].name;
-        }
-
-        playPauseBtn.onclick = () => {
-            if (audio.paused) {
-                audio.play();
-                playPauseBtn.innerText = "||";
-            } else {
-                audio.pause();
-                playPauseBtn.innerText = "▶";
-            }
-        };
-
-        document.getElementById('music-next').onclick = () => {
-            currentTrack = (currentTrack + 1) % playlist.length;
-            loadTrack(currentTrack);
-            audio.play();
-            playPauseBtn.innerText = "||";
-        };
-
-        document.getElementById('music-prev').onclick = () => {
-            currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
-            loadTrack(currentTrack);
-            audio.play();
-            playPauseBtn.innerText = "||";
-        };
-
-        document.getElementById('music-volume').oninput = (e) => audio.volume = e.target.value;
-
-        loadTrack(currentTrack);
-
-        function showAlert(e) {
-            if (e) e.preventDefault();
-            const alertBox = document.getElementById('custom-alert');
-            alertBox.style.display = 'block';
-            setTimeout(() => { alertBox.style.display = 'none'; }, 2000);
-            return false;
-        }
-
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83 || e.keyCode === 65)) {
-                showAlert(e);
-            }
-            if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && e.keyCode === 73)) {
-                showAlert(e);
-            }
-        });
-
-        const intro = document.getElementById('intro-screen');
-        const gallery = document.getElementById('gallery-screen');
-        const sections = document.querySelectorAll('.content-section');
-
-        document.getElementById('btn-entrar').onclick = () => {
-            // Inicia a música diretamente no clique do usuário
-            audio.play().then(() => {
-                playPauseBtn.innerText = "||";
-            }).catch(err => {
-                console.log("Não foi possível iniciar a música:", err);
-            });
-
-            intro.style.opacity = '0';
-
-            setTimeout(() => {
-                intro.style.display = 'none';
-                gallery.classList.add('active');
-                updateMarqueeProperties();
-            }, 1000);
-        };
-
-        function show(id) {
-            sections.forEach(s => s.classList.remove('active'));
-            const target = document.getElementById(id);
-            if(target) target.classList.add('active');
-            updateMarqueeProperties();
-        }
-
-        document.getElementById('btn-home').onclick = () => show('section-home');
-        document.getElementById('btn-gifs').onclick = () => show('section-gifs');
-        document.getElementById('btn-pcback').onclick = () => show('section-pcback');
-        document.getElementById('btn-pstyle').onclick = () => show('section-pstyle');
-        document.getElementById('btn-pcback-est').onclick = () => show('section-pcback-est');
-        document.getElementById('btn-pstyle-est').onclick = () => show('section-pstyle-est');
-
-        function updateMarqueeProperties() {
-            const spans = document.querySelectorAll('.animated-bar span, .texto-letreiro-wrapper span');
-            spans.forEach(span => {
-                const parentBar = span.parentElement;
-                const barWidth = parentBar.offsetWidth;
-                const textWidth = span.offsetWidth;
-                span.style.setProperty('--marquee-start', barWidth + 'px');
-                span.style.setProperty('--marquee-end', '-' + textWidth + 'px');
-            });
-        }
-
-        window.addEventListener('resize', updateMarqueeProperties);
-    </script>
+/* Zoom automático para todas as imagens dentro dos cartões da galeria. */
+const zoomOverlay=document.getElementById('image-zoom');
+const zoomImage=document.getElementById('zoom-image');
+const zoomCaption=document.getElementById('zoom-caption');
+function closeZoom(){
+  zoomOverlay.classList.remove('open');
+  zoomOverlay.setAttribute('aria-hidden','true');
+  zoomImage.src='';
+}
+document.querySelectorAll('.gif-item img').forEach(img=>{
+  img.addEventListener('click',()=>{
+    if(!img.src || img.getAttribute('src')==='LINK AQUI') return;
+    zoomImage.src=img.src;
+    zoomCaption.textContent=img.closest('.gif-item').querySelector('span')?.textContent || '';
+    zoomOverlay.classList.add('open');
+    zoomOverlay.setAttribute('aria-hidden','false');
+  });
+});
+zoomOverlay.addEventListener('click',e=>{
+  if(e.target===zoomOverlay || e.target.id==='zoom-close') closeZoom();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && zoomOverlay.classList.contains('open')) closeZoom();
+});
+</script>
 </body>
 </html>
