@@ -69,7 +69,41 @@ button{font:inherit}
 .gif-grid{display:flex;flex-direction:column;gap:14px;margin-bottom:24px;width:100%}
 .gif-item{width:100%;min-width:0;background:var(--paper);border:1px solid var(--line);padding:8px;border-radius:16px;overflow:hidden;box-shadow:0 7px 22px #2025220a;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:zoom-in}
 .gif-item:hover{transform:translateY(-3px);border-color:#b7d83d;box-shadow:0 15px 30px #20252218}
-.gif-item img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;border-radius:10px;background:#e8e9df}
+
+/* GIFs: 80x80 */
+#section-gifs .gif-item img{
+  display:block;
+  width:80px;
+  height:80px;
+  object-fit:cover;
+  border-radius:10px;
+  background:#e8e9df;
+}
+
+/* PCBACK GIF E ESTÁTICO: 728x486 */
+#section-pcback .gif-item img,
+#section-pcback-est .gif-item img{
+  display:block;
+  width:728px;
+  height:486px;
+  max-width:100%;
+  object-fit:contain;
+  border-radius:10px;
+  background:#e8e9df;
+}
+
+/* PSTYLE GIF E ESTÁTICO: 600x200 */
+#section-pstyle .gif-item img,
+#section-pstyle-est .gif-item img{
+  display:block;
+  width:600px;
+  height:200px;
+  max-width:100%;
+  object-fit:contain;
+  border-radius:10px;
+  background:#e8e9df;
+}
+
 .gif-item span{display:block;padding:10px 5px 4px;text-align:left;font-size:11px;color:#596052;font-weight:800;letter-spacing:.4px}
 .info-box{background:var(--paper);border:1px solid var(--line);padding:20px;border-radius:18px;text-align:left;transition:.2s}
 .info-box:hover{transform:translateY(-4px);border-color:#c5df6a}
@@ -79,11 +113,32 @@ footer{text-align:center;padding:30px 0 18px;color:#858b80;font-size:10px;letter
 /* Janela de zoom */
 #image-zoom{display:none;position:fixed;inset:0;z-index:1000;background:rgba(12,15,12,.92);align-items:center;justify-content:center;padding:35px;cursor:zoom-out;backdrop-filter:blur(5px)}
 #image-zoom.open{display:flex}
-#image-zoom img{display:block;max-width: min(95vw,1500px);max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 20px 70px #0009;cursor:default}
+#image-zoom img{display:block;max-width:min(95vw,1500px);max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 20px 70px #0009;cursor:default}
 #zoom-close{position:absolute;top:18px;right:24px;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:white;font-size:28px;line-height:1;cursor:pointer}
 #zoom-caption{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-size:12px;letter-spacing:1px}
-@media(max-width:850px){#gallery-screen{padding:14px}.layout{grid-template-columns:1fr;gap:14px}.sidebar{position:relative;top:auto;min-height:0;padding:14px}.brand{padding-bottom:12px}.nav-label,.sidebar-note{display:none}.nav-buttons{flex-direction:row;overflow-x:auto;padding-top:12px}.nav-buttons button{width:auto;white-space:nowrap;text-align:center;padding:11px 13px}.hero{min-height:190px;padding:25px}.profile-frame{width:90px;height:90px;flex-basis:90px}.home-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.hero{align-items:flex-start}.hero h2{font-size:38px}.profile-frame{width:70px;height:70px;flex-basis:70px;border-radius:17px}.gif-item{padding:6px}.gif-item img{max-height:280px}.gif-item span{font-size:10px}.topbar{align-items:flex-start;flex-direction:column}.volume-container{margin-left:auto}#image-zoom{padding:14px}#image-zoom img{max-width:96vw;max-height:85vh}}
+@media(max-width:850px){
+  #gallery-screen{padding:14px}
+  .layout{grid-template-columns:1fr;gap:14px}
+  .sidebar{position:relative;top:auto;min-height:0;padding:14px}
+  .brand{padding-bottom:12px}
+  .nav-label,.sidebar-note{display:none}
+  .nav-buttons{flex-direction:row;overflow-x:auto;padding-top:12px}
+  .nav-buttons button{width:auto;white-space:nowrap;text-align:center;padding:11px 13px}
+  .hero{min-height:190px;padding:25px}
+  .profile-frame{width:90px;height:90px;flex-basis:90px}
+  .home-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .hero{align-items:flex-start}
+  .hero h2{font-size:38px}
+  .profile-frame{width:70px;height:70px;flex-basis:70px;border-radius:17px}
+  .gif-item{padding:6px}
+  .gif-item span{font-size:10px}
+  .topbar{align-items:flex-start;flex-direction:column}
+  .volume-container{margin-left:auto}
+  #image-zoom{padding:14px}
+  #image-zoom img{max-width:96vw;max-height:85vh}
+}
 </style>
 </head>
 <body oncontextmenu="return showAlert(event)">
